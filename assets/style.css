@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root{color-scheme:dark;--bg:#050505;--fg:#f5f5f5;--muted:#858585}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--fg)}
+body{font-family:'DM Sans',Arial,sans-serif;overflow:hidden}
+.screen{min-height:100svh;display:grid;place-items:center;position:relative;isolation:isolate;padding:32px 20px;background:radial-gradient(ellipse at 50% 48%,#191919 0%,#090909 42%,#030303 100%)}
+.grain{position:absolute;inset:0;z-index:-1;opacity:.12;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E")}
+.center{width:min(100%,980px);text-align:center;transform:translateY(-2vh)}
+.eyebrow{font-size:10px;letter-spacing:.38em;color:#888;font-weight:600;margin-bottom:30px;opacity:0;animation:fadeUp .8s .15s forwards}
+.wordmark{font-family:'Space Grotesk',Arial,sans-serif;font-size:clamp(64px,14vw,156px);font-weight:600;letter-spacing:.075em;line-height:1;margin:0 -0.075em 0 0;white-space:nowrap}
+.wordmark span{display:inline-block;opacity:0;transform:translateY(35px) scale(.94);filter:blur(9px);animation:letterIn .72s cubic-bezier(.2,.75,.2,1) forwards}
+.wordmark span:nth-child(1){animation-delay:.35s}.wordmark span:nth-child(2){animation-delay:.49s}.wordmark span:nth-child(3){animation-delay:.63s}.wordmark span:nth-child(4){animation-delay:.77s}.wordmark span:nth-child(5){animation-delay:.91s}.wordmark span:nth-child(6){animation-delay:1.05s}.wordmark span:nth-child(7){animation-delay:1.19s}
+.wordmark.compact{font-size:clamp(40px,9vw,105px);letter-spacing:.045em}
+.wordmark.compact span:nth-child(8){animation-delay:1.33s}.wordmark.compact span:nth-child(9){animation-delay:1.47s}
+.rule{height:1px;width:min(0px,55vw);background:#666;margin:30px auto 22px;animation:expand .8s 1.45s forwards}
+.tagline{font-family:'Space Grotesk',sans-serif;font-size:clamp(16px,2.4vw,22px);letter-spacing:.025em;color:#e7e7e7;margin:0;opacity:0;animation:fadeUp .7s 1.6s forwards}
+.supporting{color:#858585;font-size:13px;margin:12px 0 0;opacity:0;animation:fadeUp .7s 1.8s forwards}
+.founder{font-size:11px;color:#777;letter-spacing:.06em;margin:30px 0 0;opacity:0;animation:fadeUp .7s 1.95s forwards}
+.founder strong{color:#bdbdbd;font-weight:500}
+.name-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(38px,8vw,92px);line-height:1.02;letter-spacing:.045em;margin:0;font-weight:600;opacity:0;animation:fadeUp .9s .35s forwards}
+.name-title span{font-size:.58em;color:#aaa;letter-spacing:.12em}
+.loader{height:1px;width:120px;background:#292929;margin:38px auto 16px;overflow:hidden;opacity:0;animation:fadeUp .5s 2s forwards}
+.loader i{display:block;height:100%;width:35%;background:#f2f2f2;animation:load 1.15s 2.1s ease-in-out infinite}
+.redirect-note{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#777;margin:0;opacity:0;animation:fadeUp .5s 2s forwards}
+.dots:after{content:'';display:inline-block;width:15px;text-align:left;animation:dots 1s steps(4,end) infinite}
+.fallback{display:inline-block;margin-top:23px;color:#aaa;font-size:11px;text-decoration:none;border-bottom:1px solid #555;padding-bottom:4px;opacity:0;animation:fadeUp .5s 2.15s forwards;transition:color .2s,border-color .2s}
+.fallback:hover{color:#fff;border-color:#fff}
+footer{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#555;font-size:9px;letter-spacing:.13em}
+@keyframes letterIn{to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+@keyframes expand{to{width:min(190px,55vw)}}
+@keyframes load{0%{transform:translateX(-120%)}100%{transform:translateX(390%)}}
+@keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%,100%{content:'...'}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
